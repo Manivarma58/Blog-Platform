@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether - Premium blogging platform</title>
+  <!-- Google Fonts: Inter and Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Effects -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="nav-container">
+      <a href="#/" class="logo-link">
+        <div class="logo">
+          <i data-lucide="book-open" class="logo-icon"></i>
+          <span>AETHER</span>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="global-search" placeholder="Search articles, topics, authors...">
+      </div>
+
+      <!-- Navigation Link Items -->
+      <nav class="nav-links">
+        <a href="#/" class="nav-item active" id="nav-home">
+          <i data-lucide="layout-grid"></i><span>Articles</span>
+        </a>
+        <a href="#/create" class="nav-item" id="nav-create" style="display: none;">
+          <i data-lucide="pen-tool"></i><span>Write Post</span>
+        </a>
+        <a href="#/my-posts" class="nav-item" id="nav-myposts" style="display: none;">
+          <i data-lucide="bookmark"></i><span>My Workspace</span>
+        </a>
+      </nav>
+
+      <!-- User Auth State Manager Container -->
+      <div class="auth-controls" id="auth-controls-container">
+        <a href="#/login" class="btn btn-secondary btn-sm" id="btn-login-nav">Login</a>
+        <a href="#/register" class="btn btn-primary btn-sm" id="btn-register-nav">Join Now</a>
+        
+        <div class="user-profile-menu" id="user-profile-menu" style="display: none;">
+          <div class="profile-avatar" id="profile-avatar">U</div>
+          <span class="username-display" id="username-display">Guest</span>
+          <button class="btn-logout" id="btn-logout" title="Sign Out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Render Area -->
+  <main class="app-main" id="app-main-content">
+    <!-- Views will be dynamically loaded here by app.js -->
+    <div class="loader-container">
+      <div class="spinner"></div>
+    </div>
+  </main>
+
+  <!-- Custom Floating Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
